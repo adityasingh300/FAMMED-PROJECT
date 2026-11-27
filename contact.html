@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAMEDD — Contact &amp; Project Estimator</title>
+  <link rel="shortcut icon" href="images/real-logo-faveicon-removebg-preview.png" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/all.min.css" />
+  <link rel="stylesheet" href="css/famedd-ui.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link">
+        <img src="images/A_letter_tech_logo-removebg-preview.png" alt="FAMEDD Logo" />
+        <span>FAMEDD</span>
+      </a>
+
+      <ul id="nav-menu" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#work">Selected Work</a></li>
+        <li><a href="aboutus.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle theme"></button>
+        <a href="index.html#work" class="btn btn-outline">View Work</a>
+        <button id="mobile-menu-toggle" type="button" class="icon-btn mobile-toggle" aria-label="Toggle menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" style="padding:68px 0 48px;">
+    <div class="container">
+      <span class="eyebrow"><i class="fa-solid fa-paper-plane"></i> Let&apos;s Talk</span>
+      <h1 style="max-width:760px;">Scope Your Project &amp; <span class="gradient-text">Get In Touch</span>.</h1>
+      <p>
+        Estimate your timeline and investment below, then send your project brief directly via our validated inquiry form.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px;">
+    <div class="container grid-2" style="align-items:start;">
+
+      <!-- Interactive Project Budget & Timeline Estimator -->
+      <div class="card card-body">
+        <div class="card-meta"><i class="fa-solid fa-sliders"></i> Interactive Tool</div>
+        <h2 style="font-size:1.6rem;margin-bottom:8px;">Project Scope Estimator</h2>
+        <p class="card-desc">Select your service, delivery pace, and add-ons to preview an instant estimate.</p>
+
+        <div class="form-group">
+          <label for="est-service" class="form-label">Service Category</label>
+          <select id="est-service" class="form-control">
+            <option value="web">Custom Web App ($1,500 – $3,500)</option>
+            <option value="brand">Brand Identity &amp; UI ($1,000 – $2,500)</option>
+            <option value="ecommerce">E-Commerce Platform ($2,200 – $5,000)</option>
+            <option value="campaign">Digital Campaign ($800 – $1,800)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Delivery Pace</span>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;">
+            <label class="chip-toggle selected">
+              <input type="radio" name="est-timeline" value="standard" checked style="accent-color:var(--accent);" />
+              Standard Pace
+            </label>
+            <label class="chip-toggle">
+              <input type="radio" name="est-timeline" value="rush" style="accent-color:var(--accent);" />
+              Fast-Track (+25%)
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Optional Capabilities</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="chip-toggle" data-addon="cms">+ Headless CMS</button>
+            <button type="button" class="chip-toggle" data-addon="seo">+ Technical SEO</button>
+            <button type="button" class="chip-toggle" data-addon="analytics">+ Analytics Dashboard</button>
+            <button type="button" class="chip-toggle" data-addon="api">+ Custom API</button>
+          </div>
+        </div>
+
+        <div id="est-result" style="padding:18px;border-radius:14px;background:var(--bg-primary);border:1px solid var(--border-subtle);margin-bottom:18px;"></div>
+
+        <button id="est-apply" type="button" class="btn btn-primary" style="width:100%;">
+          Apply Estimate to Contact Form <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <hr style="border:none;border-top:1px solid var(--border-subtle);margin:24px 0;" />
+
+        <div class="card-meta">Saved Inquiries</div>
+        <div id="recent-inquiries"></div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="card card-body">
+        <div class="card-meta"><i class="fa-solid fa-envelope"></i> Direct Brief</div>
+        <h2 style="font-size:1.6rem;margin-bottom:8px;">Send Your Inquiry</h2>
+        <p class="card-desc">Submits to PHP/MySQL when hosted on Apache, or saves locally offline.</p>
+
+        <div id="form-status"></div>
+
+        <form id="contactform" name="contactform" novalidate>
+          <div class="form-group">
+            <label for="contact-name" class="form-label">Your Name *</label>
+            <input id="contact-name" name="name" type="text" class="form-control" placeholder="e.g. Aditya Kumar" />
+            <div id="err-name" class="field-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email" class="form-label">Your Email *</label>
+            <input id="contact-email" name="email" type="email" class="form-control" placeholder="you@company.com" />
+            <div id="err-email" class="field-error"></div>
+          </div>
+
+          <div class="grid-2" style="gap:14px;">
+            <div class="form-group">
+              <label for="contact-phone" class="form-label">Phone Number</label>
+              <input id="contact-phone" name="phone" type="tel" class="form-control" placeholder="+91 98765 43210" />
+              <div id="err-phone" class="field-error"></div>
+            </div>
+            <div class="form-group">
+              <label for="contact-budget" class="form-label">Estimated Budget</label>
+              <input id="contact-budget" name="budget" type="text" class="form-control" placeholder="$1,500 – $3,500" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-comments" class="form-label">Tell Us About Your Project *</label>
+            <textarea id="contact-comments" name="comments" rows="4" class="form-control" placeholder="Describe goals, pages, or integrations..."></textarea>
+            <div id="err-comments" class="field-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-verify" class="form-label">Security Check *</label>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <strong id="captcha-question" style="font-size:1.05rem;">1 + 3 =</strong>
+              <input id="contact-verify" name="verify" type="text" class="form-control" style="max-width:110px;" placeholder="Answer" />
+              <button id="captcha-refresh" type="button" class="icon-btn" aria-label="New math puzzle">
+                <i class="fa-solid fa-rotate"></i>
+              </button>
+            </div>
+            <div id="err-verify" class="field-error"></div>
+          </div>
+
+          <button type="submit" id="submit" class="btn btn-primary" style="width:100%;">
+            Submit Inquiry <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Studio Contact Details -->
+  <section class="section section-alt" style="padding:48px 0;">
+    <div class="container grid-3">
+      <div class="card card-body">
+        <div class="card-meta"><i class="fa-solid fa-envelope"></i> Email</div>
+        <h3 class="card-title">Support@famedd.com</h3>
+        <p class="card-desc" style="margin:0;">Typical response within 24 hours</p>
+      </div>
+      <div class="card card-body">
+        <div class="card-meta"><i class="fa-solid fa-location-dot"></i> Studio</div>
+        <h3 class="card-title">New Delhi, India</h3>
+        <p class="card-desc" style="margin:0;">Serving global startups &amp; enterprises</p>
+      </div>
+      <div class="card card-body">
+        <div class="card-meta"><i class="fa-solid fa-code-branch"></i> Open Source</div>
+        <h3 class="card-title">@adityasingh300</h3>
+        <p class="card-desc" style="margin:0;"><a href="https://github.com/adityasingh300" style="color:var(--accent);">Explore GitHub Profile</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>FAMEDD Studio</strong> · Crafted by <a href="https://github.com/adityasingh300" style="color:var(--accent);">Aditya Kumar</a>.</div>
+      <div style="display:flex;gap:18px;">
+        <a href="index.html">Home</a>
+        <a href="aboutus.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/famedd-app.js"></script>
+</body>
+</html>

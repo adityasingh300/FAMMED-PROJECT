@@ -1,0 +1,16 @@
+# OS & Editors
+.DS_Store
+**/.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+~$*.docx
+
+# Environments
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/

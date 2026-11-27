@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAMEDD — Digital Creative Studio</title>
+  <link rel="shortcut icon" href="images/real-logo-faveicon-removebg-preview.png" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/all.min.css" />
+  <link rel="stylesheet" href="css/famedd-ui.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link">
+        <img src="images/A_letter_tech_logo-removebg-preview.png" alt="FAMEDD Logo" />
+        <span>FAMEDD</span>
+      </a>
+
+      <ul id="nav-menu" class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#work">Selected Work</a></li>
+        <li><a href="#insights">Insights</a></li>
+        <li><a href="aboutus.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle theme"></button>
+        <a href="contact.html" class="btn btn-primary">Start a Project</a>
+        <button id="mobile-menu-toggle" type="button" class="icon-btn mobile-toggle" aria-label="Toggle menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> Digital Creative Studio</span>
+        <h1>Inspire Audiences <span class="gradient-text">Through Design</span> &amp; Code.</h1>
+        <p>
+          FAMEDD designs, engineers, and launches conversion-focused websites, brand identities,
+          and full-stack digital campaigns that win trust and drive measurable growth.
+        </p>
+        <div class="hero-cta">
+          <a href="#work" class="btn btn-primary">Explore Selected Work <i class="fa-solid fa-arrow-down"></i></a>
+          <a href="contact.html" class="btn btn-outline">Estimate Your Project <i class="fa-solid fa-calculator"></i></a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="images/02hero.jpg" alt="FAMEDD Studio Showcase" />
+        <div class="hero-floating-badge">
+          <div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">Client Delivery Rating</div>
+            <strong style="font-size:1.1rem;">98% Satisfaction · 120+ Launches</strong>
+          </div>
+          <span class="chip-toggle selected"><i class="fa-solid fa-award"></i> Top Studio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Counters -->
+  <section class="section-alt" style="padding:48px 0;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
+    <div class="container grid-4">
+      <div class="card stat-card">
+        <div class="stat-value" data-counter="120" data-suffix="+">0</div>
+        <div class="stat-label">Projects Shipped</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-value" data-counter="98" data-suffix="%">0</div>
+        <div class="stat-label">Client Retention</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-value" data-counter="45" data-suffix="+">0</div>
+        <div class="stat-label">Brand Identities Built</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-value" data-counter="24" data-suffix="/7">0</div>
+        <div class="stat-label">Production Support</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Showcase with Interactive Category Filter -->
+  <section id="work" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Selected Work</span>
+          <h2>Everything You Can Imagine, We Can Create.</h2>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="branding">Branding</button>
+          <button type="button" class="filter-pill" data-filter="design">Web Design</button>
+          <button type="button" class="filter-pill" data-filter="automotive">Automotive</button>
+          <button type="button" class="filter-pill" data-filter="industrial">Industrial</button>
+        </div>
+      </div>
+
+      <div id="portfolio-grid" class="grid-2"></div>
+    </div>
+  </section>
+
+  <!-- Studio Culture Strip -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Recent Engagements</span>
+          <h2>Crafted Inside Our Studio</h2>
+        </div>
+        <p>From interactive interfaces and content production to scalable web backends, every product is tailored end-to-end.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card"><div class="project-thumb" style="height:210px;"><img src="images/studio01.jpg" alt="Studio Work 1" loading="lazy" /></div></div>
+        <div class="card"><div class="project-thumb" style="height:210px;"><img src="images/studio02.jpg" alt="Studio Work 2" loading="lazy" /></div></div>
+        <div class="card"><div class="project-thumb" style="height:210px;"><img src="images/studio03.jpg" alt="Studio Work 3" loading="lazy" /></div></div>
+        <div class="card"><div class="project-thumb" style="height:210px;"><img src="images/studio04.jpg" alt="Studio Work 4" loading="lazy" /></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insights & Featured Stories -->
+  <section id="insights" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">News &amp; Insights</span>
+          <h2>Featured Studio Stories</h2>
+        </div>
+        <p>Engineering deep dives, redesign breakdowns, and growth strategies from the FAMEDD team.</p>
+      </div>
+      <div id="insights-grid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="section section-alt">
+    <div class="container" style="text-align:center;">
+      <span class="eyebrow">Still Deciding?</span>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:16px;">Let&apos;s Build Your Next Flagship Launch.</h2>
+      <p style="color:var(--text-secondary);max-width:600px;margin:0 auto 28px;">
+        Use our interactive budget &amp; timeline estimator to scope your website or brand launch in 30 seconds.
+      </p>
+      <a href="contact.html" class="btn btn-primary">Launch Project Estimator <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>FAMEDD Studio</strong> · Crafted by <a href="https://github.com/adityasingh300" style="color:var(--accent);">Aditya Kumar</a>.</div>
+      <div style="display:flex;gap:18px;">
+        <a href="index.html">Home</a>
+        <a href="aboutus.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://www.linkedin.com/in/aditya-kumar6/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/adityasingh300" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study / Insight Lightbox Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <button id="modal-close" type="button" class="icon-btn modal-close" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/famedd-app.js"></script>
+</body>
+</html>
