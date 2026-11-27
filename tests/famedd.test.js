@@ -1,11 +1,12 @@
 /**
- * Automated Node built-in test runner suite for FAMEDD Studio logic & assets.
- * Run with: node --test tests/famedd.test.js
+ * Automated Node built-in test runner suite for FAMEDD Studio logic, assets & live HTTP server.
+ * Run with: npm test  (or node --test tests/famedd.test.js)
  */
 
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 
 const {
@@ -15,6 +16,7 @@ const {
   calculateEstimate,
   validateContactForm,
 } = require("../js/famedd-app.js");
+const { createServer } = require("../server.js");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 
@@ -49,7 +51,6 @@ describe("Project Budget & Scope Estimator", () => {
 
   it("adds optional capabilities and fast-track rush multiplier", () => {
     const res = calculateEstimate("brand", ["cms", "api"], "rush");
-    // base brand (1000..2500) + cms(500) + api(750) => 2250..3750 * 1.25 => 2813..4688
     assert.equal(res.minBudget, 2813);
     assert.equal(res.maxBudget, 4688);
     assert.ok(res.estimatedWeeks >= 1);
@@ -89,5 +90,61 @@ describe("Contact Form & Math Captcha Validation", () => {
     assert.ok(result.errors.phone);
     assert.ok(result.errors.comments);
     assert.ok(result.errors.verify);
+  });
+});
+
+describe("Live HTTP Server & Inquiry API", () => {
+  it("serves pages, health check, and persists valid inquiries cleanly", async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "famedd-test-"));
+    const storageFile = path.join(tmpDir, "inquiries.json");
+    const server = createServer({ rootDir: ROOT_DIR, storageFile });
+
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const { port } = server.address();
+    const base = `http://127.0.0.1:${port}`;
+
+    try {
+      for (const route of ["/", "/aboutus.html", "/contact.html", "/css/famedd-ui.css", "/js/famedd-app.js"]) {
+        const res = await fetch(`${base}${route}`);
+        assert.equal(res.status, 200, `Expected 200 for ${route}`);
+      }
+
+      const healthRes = await fetch(`${base}/health`);
+      assert.equal(healthRes.status, 200);
+      assert.equal((await healthRes.json()).status, "healthy");
+
+      // Reject bad inquiry with 400
+      const badRes = await fetch(`${base}/api/inquiries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "A", email: "bad", comments: "hi" }),
+      });
+      assert.equal(badRes.status, 400);
+
+      // Persist valid inquiry
+      const okRes = await fetch(`${base}/api/inquiries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Aditya Kumar",
+          email: "aditya@example.com",
+          phone: "+91 98765 43210",
+          budget: "$1,500 – $3,500",
+          comments: "Build a full-stack digital studio showcase site.",
+        }),
+      });
+      assert.equal(okRes.status, 201);
+      const saved = await okRes.json();
+      assert.equal(saved.success, true);
+
+      const listRes = await fetch(`${base}/api/inquiries`);
+      assert.equal(listRes.status, 200);
+      const listData = await listRes.json();
+      assert.equal(listData.inquiries.length, 1);
+      assert.equal(listData.inquiries[0].name, "Aditya Kumar");
+    } finally {
+      server.close();
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

@@ -1,8 +1,11 @@
 {
   "name": "famedd-digital-studio",
   "version": "2.0.0",
-  "description": "Modern Dark/Light Digital Creative Studio web application with Case Study Modal, Portfolio Filters, Project Estimator, and hardened PHP backend",
+  "description": "Modern Dark/Light Digital Creative Studio web application with Case Study Modal, Portfolio Filters, Project Estimator, runnable Node HTTP server, hardened PHP backend, and Node tests",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
     "test": "node --test tests/famedd.test.js"
   },
   "license": "MIT"

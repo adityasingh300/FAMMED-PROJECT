@@ -423,28 +423,50 @@
         return;
       }
 
-      // Attempt PHP endpoint when running under Apache/PHP, else store locally
+      // Attempt Node API (/api/inquiries) or PHP endpoint, else save locally offline
       let savedViaServer = false;
       try {
-        const formData = new FormData();
-        formData.append("name", payload.name);
-        formData.append("email", payload.email);
-        formData.append("phone", payload.phone);
-        formData.append(
-          "about",
-          payload.budget ? `[Budget: ${payload.budget}] ${payload.comments}` : payload.comments
-        );
-        const resp = await fetch("php/Php/action.php", {
+        const nodeResp = await fetch("/api/inquiries", {
           method: "POST",
-          headers: { Accept: "application/json" },
-          body: formData,
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: payload.name,
+            email: payload.email,
+            phone: payload.phone,
+            budget: payload.budget,
+            comments: payload.comments,
+          }),
         });
-        if (resp.ok) {
-          const json = await resp.json().catch(() => null);
+        if (nodeResp.ok) {
+          const json = await nodeResp.json().catch(() => null);
           if (json && json.success) savedViaServer = true;
         }
       } catch (_) {
-        // Static HTML offline fallback handled below
+        // Fallback to PHP when hosted under Apache/XAMPP
+      }
+
+      if (!savedViaServer) {
+        try {
+          const formData = new FormData();
+          formData.append("name", payload.name);
+          formData.append("email", payload.email);
+          formData.append("phone", payload.phone);
+          formData.append(
+            "about",
+            payload.budget ? `[Budget: ${payload.budget}] ${payload.comments}` : payload.comments
+          );
+          const resp = await fetch("php/Php/action.php", {
+            method: "POST",
+            headers: { Accept: "application/json" },
+            body: formData,
+          });
+          if (resp.ok) {
+            const json = await resp.json().catch(() => null);
+            if (json && json.success) savedViaServer = true;
+          }
+        } catch (_) {
+          // Static HTML offline fallback handled below
+        }
       }
 
       const history = JSON.parse(localStorage.getItem("famedd_inquiries") || "[]");
@@ -466,10 +488,25 @@
     });
   }
 
-  function renderSavedInquiries() {
+  async function renderSavedInquiries() {
     const container = document.getElementById("recent-inquiries");
     if (!container) return;
-    const history = JSON.parse(localStorage.getItem("famedd_inquiries") || "[]");
+    let history = JSON.parse(localStorage.getItem("famedd_inquiries") || "[]");
+    try {
+      const resp = await fetch("/api/inquiries", { headers: { Accept: "application/json" } });
+      if (resp.ok) {
+        const json = await resp.json();
+        if (json && Array.isArray(json.inquiries) && json.inquiries.length) {
+          history = json.inquiries.slice(0, 5).map((item) => ({
+            name: item.name,
+            budget: item.budget || "Custom",
+            createdAt: new Date(item.createdAt).toLocaleTimeString(),
+          }));
+        }
+      }
+    } catch (_) {
+      // Offline localStorage list
+    }
     if (!history.length) {
       container.innerHTML =
         '<p style="color:var(--text-muted);font-size:0.88rem;">No recent inquiries yet.</p>';

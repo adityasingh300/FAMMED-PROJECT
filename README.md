@@ -58,17 +58,22 @@ FAMMED-PROJECT/
 
 ## 🚀 Getting Started
 
-### Option 1 — Instant Static / Local Preview
+### Option 1 — One-Command Runnable App (`npm start`)
 
-Open `index.html` directly or serve via any local server:
+Start the built-in zero-dependency Node.js server & inquiry persistence API:
 
 ```bash
-npx serve .
-# or with Python:
-python -m http.server 8080
+git clone https://github.com/adityasingh300/FAMMED-PROJECT.git
+cd FAMMED-PROJECT
+npm start
 ```
 
-Visit `http://localhost:8080` — all interactive features (Dark/Light mode, Case Study Modals, Scope Estimator, Math CAPTCHA, and local inquiry history) work 100% offline.
+Open **[http://localhost:3000](http://localhost:3000)**!
+- Serves `index.html`, `aboutus.html`, `contact.html`, and all assets
+- Persists contact form submissions via `POST /api/inquiries` & `GET /api/inquiries` (stored in `data/inquiries.json`)
+- Health check available at `GET /health`
+
+*(Static `index.html` preview via `python -m http.server 8080` also works 100% offline with `localStorage` fallback.)*
 
 ### Option 2 — Full PHP + MySQL Stack (XAMPP / Apache)
 
